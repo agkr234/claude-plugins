@@ -6,8 +6,8 @@ Plan-driven workflow plugin. Bundles six skills and one Stop hook.
 
 | Skill | Purpose |
 |-------|---------|
-| `/plan-doc` | Writes a `spec.md` + `todo.md` (or phase-split `progress.md` + `todo-phase-N.md`) for a task. Surfaces open architectural decisions and manual-handling needs to the user via a mandatory ask gate before drafting. Document-only — no code is written. Finalizes drafts through a parallel review round: `/codex-chunk` + a Claude Code Fable (high reasoning) Review (background `general-purpose` subagent on `model: "fable"`); both lanes must run, and the gate passes unless a lane produces a blocking finding. |
-| `/plan-code` | Implements a plan phase-by-phase with mandatory `/simplify` → parallel review rounds per phase (`/codex-chunk` + Claude Code Fable (high reasoning) Review run concurrently — a background subagent, `code-reviewer` type for code if available else `general-purpose`; both lanes must run), a holistic review across all phases, and `npm run build` verification. Re-rounds after fixes run at delta scope: unchanged already-clean content carries its verdict forward, and only changed/semantically-affected files plus a delta-interactions chunk are re-reviewed. |
+| `/plan-doc` | Writes a `spec.md` + `todo.md` (or phase-split `progress.md` + `todo-phase-N.md`) for a task. Surfaces open architectural decisions and manual-handling needs to the user via a mandatory ask gate before drafting. Document-only — no code is written. Finalizes drafts through a parallel review round: `/codex-chunk` + a Claude Code Opus (high reasoning) Review (background `general-purpose` subagent on `model: "opus"`); both lanes must run, and the gate passes unless a lane produces a blocking finding. |
+| `/plan-code` | Implements a plan phase-by-phase with mandatory `/simplify` → parallel review rounds per phase (`/codex-chunk` + Claude Code Opus (high reasoning) Review run concurrently — a background subagent, `code-reviewer` type for code if available else `general-purpose`; both lanes must run), a holistic review across all phases, and `npm run build` verification. Re-rounds after fixes run at delta scope: unchanged already-clean content carries its verdict forward, and only changed/semantically-affected files plus a delta-interactions chunk are re-reviewed. |
 | `review-policy` | Internal reference contract — not user-invoked. Defines what actually fails a review gate: the four-part blocker predicate, the disposition ledger, remedy-scope binding, and the convergence budget. Loaded by `/plan-doc`, `/plan-code`, and `/plan-issues` at their gates. See [Review gates](#review-gates). |
 | `/plan-clean` | Scans `tasks/` for completed task directories and resolved out-of-scope issue articles. Classifies each as complete / incomplete / ambiguous and removes only the complete ones after explicit confirmation. |
 | `/plan-issues` | Scans `tasks/out-of-scope-issues/` (priority-bucketed, legacy flat, or single-file layout), groups issues, batch-asks the user about each group's open decisions and manual-handling needs upfront, then routes each group through `/plan-doc` to produce task plans. |
@@ -82,12 +82,9 @@ Required at runtime (not bundled):
   `codex@openai-codex` plugin. The Codex review lane runs on **GPT-6-Astra**
   (`/codex-chunk` pins `-m gpt-6-astra`; it re-runs on the `~/.codex/config.toml`
   default and flags the substitution if that model is unavailable).
-- **Claude Code Fable (high reasoning) Review** — no install needed: the
+- **Claude Code Opus (high reasoning) Review** — no install needed: the
   second review lane uses Claude Code's built-in Agent tool (background
-  subagent, `model: "fable"`, prompted for high-reasoning thoroughness;
-  falls back to `model: "opus"` (the latest Opus model, prompted for
-  xhigh-reasoning thoroughness) if `"fable"` is unavailable — the skills
-  must tell the user about the substitution, never fall back silently).
+  subagent, `model: "opus"`, prompted for high-reasoning thoroughness).
 
 ## Install
 

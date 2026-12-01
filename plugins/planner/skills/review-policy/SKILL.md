@@ -271,7 +271,7 @@ never joins this exchange's fix batch.
 - **Codex:** `/codex-chunk dispute --role meta` when Codex is the passing lane,
   `/codex-chunk dispute --role reconsider` when it is the failing lane — never raw
   `codex exec`.
-- **Fable (either role):** SendMessage to the gate's recorded persistent Fable reviewer;
+- **Opus (either role):** SendMessage to the gate's recorded persistent Opus reviewer;
   if messaging is unavailable, spawn a fresh subagent given the prior-verdict summary
   plus the dossier.
 
@@ -310,7 +310,7 @@ both lanes' adjudications and its final status in the rationale column.
 
 ## 8. Reviewer prompt contract
 
-Every lane's prompt — the `/codex-chunk` preamble and the Claude Code Fable (high
+Every lane's prompt — the `/codex-chunk` preamble and the Claude Code Opus (high
 reasoning) Review subagent prompt — MUST state, alongside the
 `[SEVERITY] file:line — description` output format:
 
@@ -406,7 +406,7 @@ report.
 # Review round <n> — <gate: phase-N | holistic | plan-doc:spec.md | build-fix>
 
 - Coverage: full | delta (baseline: <round id / diff hash>)
-- Lanes: codex-chunk = QUALIFYING/PASS · fable = QUALIFYING/PASS
+- Lanes: codex-chunk = QUALIFYING/PASS · opus = QUALIFYING/PASS
 - Judged bytes changed this round: no
 - bundle_mutating_remediation_count: 0 / 4
 - Convergence mode: off
@@ -415,9 +415,9 @@ report.
 | ID | Lane | Severity | Summary | Materiality | Disposition | Rationale / destination |
 |----|------|----------|---------|-------------|-------------|-------------------------|
 | F-001 | codex | WARNING | naming in `foo.ts:12` | ADVISORY | accept-no-action | style preference; no contract violated |
-| F-002 | fable | WARNING | no retry on `bar()` | ADVISORY | park-follow-up | → tasks/out-of-scope-issues/low/20260727_bar-retry.md |
+| F-002 | opus | WARNING | no retry on `bar()` | ADVISORY | park-follow-up | → tasks/out-of-scope-issues/low/20260727_bar-retry.md |
 | F-003 | codex | CRITICAL | unbounded loop in `baz.ts:40` | BLOCKING | remediate-now | predicate ✓✓✓✓ — correctness; fixed in this round |
-| F-004 | fable | WARNING | naming in `foo.ts:12` | DUPLICATE | duplicate | → F-001 |
+| F-004 | opus | WARNING | naming in `foo.ts:12` | DUPLICATE | duplicate | → F-001 |
 ```
 
 Record for each finding, at minimum: `finding_id`, lane, reviewer severity, summary,
