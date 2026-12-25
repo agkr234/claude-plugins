@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "tahara-claude-plugins",
+  "name": "age-claude-plugins",
   "description": "tahara-san's personal Claude Code plugin bundle: planner workflow, env-file safety guard, and Codex chunked-review utility.",
   "owner": {
     "name": "tahara-san"

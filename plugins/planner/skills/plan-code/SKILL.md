@@ -56,7 +56,7 @@ contract, bundled alongside this skill) is present in the available-skills
 list. It is not user-invoked — every review gate below loads it to decide
 which findings actually block. If it is missing, the planner plugin is
 misconfigured: reinstall with
-`/plugin install planner@tahara-claude-plugins` rather than improvising a
+`/plugin install planner@age-claude-plugins` rather than improvising a
 pass/fail rule.
 
 This preflight is a one-time check at skill entry. After it passes, follow

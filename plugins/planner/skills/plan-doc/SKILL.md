@@ -47,7 +47,7 @@ Also confirm **`review-policy`** — the planner plugin's finding-disposition
 contract, bundled alongside this skill — appears in the available-skills
 list. It is never user-invoked; Step 7 loads it to decide which findings
 actually block. If it is missing, the planner plugin is misconfigured:
-reinstall with `/plugin install planner@tahara-claude-plugins` rather than
+reinstall with `/plugin install planner@age-claude-plugins` rather than
 improvising a pass/fail rule.
 
 The plan documents this skill writes also reference `/simplify` (built into

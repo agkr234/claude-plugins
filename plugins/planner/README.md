@@ -89,5 +89,5 @@ Required at runtime (not bundled):
 ## Install
 
 ```bash
-/plugin install planner@tahara-claude-plugins
+/plugin install planner@age-claude-plugins
 ```

@@ -1,6 +1,11 @@
-# tahara-claude-plugins
+# age-claude-plugins
 
-Personal Claude Code plugin marketplace. Three plugins:
+Fork of [tahara-san/claude-plugins](https://github.com/tahara-san/claude-plugins).
+The only plugin that differs is `planner`: its second review lane runs on Opus
+instead of Fable. The marketplace has its own name so both can be installed at
+the same time.
+
+Three plugins:
 
 | Plugin | What it does |
 |--------|--------------|
@@ -11,14 +16,29 @@ Personal Claude Code plugin marketplace. Three plugins:
 ## Install
 
 ```bash
-# Add this marketplace once
-/plugin marketplace add tahara-san/claude-plugins
+# Add both marketplaces once
+/plugin marketplace add tahara-san/claude-plugins   # upstream: tahara-claude-plugins
+/plugin marketplace add agkr234/claude-plugins      # this fork: age-claude-plugins
 
-# Install the plugins you want
-/plugin install planner@tahara-claude-plugins
+# Install planner from both, and the unchanged plugins from upstream
+/plugin install planner@tahara-claude-plugins       # Fable review lane
+/plugin install planner@age-claude-plugins          # Opus review lane
 /plugin install env-blocker@tahara-claude-plugins
 /plugin install codex-chunk@tahara-claude-plugins
 ```
+
+## Swapping Opus and Fable
+
+Keep only one `planner` enabled: both use the same skill names and Stop hook.
+Add these to `~/.bashrc`:
+
+```bash
+plan-opus()  { claude plugin disable planner@tahara-claude-plugins; claude plugin enable planner@age-claude-plugins; }
+plan-fable() { claude plugin disable planner@age-claude-plugins; claude plugin enable planner@tahara-claude-plugins; }
+```
+
+Run `plan-opus` or `plan-fable`, then start a new session or run
+`/reload-plugins` in an open one. "Already enabled/disabled" errors are harmless.
 
 ## Recommended companions (install separately)
 
@@ -86,8 +106,9 @@ run the same cases in `tests/*.cases.json` against each half.
 ## Updating
 
 ```bash
-# Pull the latest version of all plugins from this marketplace
+# Pull the latest version of all plugins from both marketplaces
 /plugin marketplace update tahara-claude-plugins
+/plugin marketplace update age-claude-plugins
 ```
 
 ## License
